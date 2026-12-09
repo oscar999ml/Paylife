@@ -1,18 +1,20 @@
-# PastelPay Live (Android)
+# Paylife (Android)
 
-App Android nativa (Kotlin + Jetpack Compose) para detectar cobros de billeteras/bancos en Bolivia desde las notificaciones del sistema, anunciar el monto por voz (TTS) y guardar un historial local.
+App Android nativa (Kotlin + Jetpack Compose) para detectar cobros de billeteras/bancos en Bolivia desde las notificaciones del sistema, anunciar el monto por voz (TTS) y guardar un historial local. Funciona sin backend: todo se procesa y guarda en el teléfono.
 
 > Estado: MVP local-first funcional (sin backend). Probado en **Redmi Note 9 Pro (MIUI / Android 12)**.
 
 ## Qué hace
 
 - Escucha notificaciones mediante `NotificationListenerService` (con permiso de “Acceso a notificaciones”).
-- Filtra apps de pago/bancos configuradas (Yape Bolivia, AltoKe, Banco Sol, BNB, BCP, Banco Unión, Yasta, Tigo Money, etc.).
-- Extrae monto, moneda (BOB/Bs/USD) y nombre/remitente con reglas/regex.
-- Anuncia por voz: “Pago recibido de X bolivianos de …” (TTS en español).
+- Filtra 12 apps de pago/bancos: Yape BO/PE, Altoke, BNB, BCP, Banco Unión, Yasta, ZAS, Tigo Money, Mercado Pago, Takenos y Meru.
+- Extrae monto, moneda (BOB/PEN/USD) y nombre/remitente con reglas/regex.
+- Anuncia por voz en 4 modos: completo, solo monto, solo nombre o mínimo (TTS en español).
 - Guarda transacciones en Room (SQLite) con hash para evitar duplicados.
+- Historial con filtros (Hoy, Este mes, Mes anterior, Este año, Año anterior, Todo), vista lista o tabla y detalle en hoja inferior.
+- Exporta el historial a **CSV compatible con Excel/Google Sheets** (UTF-8 con BOM) por filtro o completo, guardando o compartiendo.
 - Funciona en segundo plano con `ForegroundService` + notificación persistente.
-- Incluye diagnóstico local (última notificación de billetera detectada) para ajustar parsers.
+- Diagnóstico local con reporte técnico copiable/compartible para ajustar parsers.
 
 ## Arquitectura (local)
 
@@ -32,10 +34,16 @@ App Android nativa (Kotlin + Jetpack Compose) para detectar cobros de billeteras
 
 ## Pantallas (UI)
 
-- **Inicio**: total del día, estado rápido, controles (monitor/voz/prueba), últimos cobros.
-- **Historial**: listado completo y limpieza.
-- **Billeteras**: activar/desactivar apps monitoreadas.
-- **Ajustes**: permisos/estado real del lector, reconexión, ayuda de permisos (botón `i`), diagnóstico.
+- **Inicio**: tarjeta hero con el total del día, estado del monitor con semáforo por permiso, controles rápidos (monitor/voz/prueba) y últimos cobros.
+- **Historial**: filtros por periodo, resumen del periodo, vista lista/tabla, detalle del cobro en bottom sheet, exportar CSV y limpieza.
+- **Billeteras**: resumen de activas y lista agrupada (activadas/disponibles) con paquete y moneda.
+- **Ajustes**: permisos/estado real del lector, reconexión, ayuda por fabricante (botón `i`), ajustes de voz y diagnóstico.
+
+## Diseño (Material 3)
+
+- Paleta: violeta `#6D28D9` (primary), teal `#006874` (éxito/BOB), ámbar (avisos/PEN) y crema `#FDFBF7` de fondo.
+- Formas unificadas en `Theme.kt` (`8/12/16/20/28 dp`) y tipografía Roboto con títulos SemiBold.
+- Componentes reutilizables en `MainActivity.kt`: tarjetas con borde suave, chips de estado, filas con avatar por billetera y montos coloreados por moneda.
 
 ## Permisos necesarios
 

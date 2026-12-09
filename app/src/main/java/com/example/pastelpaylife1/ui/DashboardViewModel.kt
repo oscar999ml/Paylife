@@ -40,7 +40,9 @@ data class WalletToggleUi(
     val code: String,
     val name: String,
     val prefKey: String,
-    val enabled: Boolean
+    val enabled: Boolean,
+    val packageName: String = "",
+    val currency: String = "BOB"
 )
 
 data class DashboardUiState(
@@ -186,7 +188,9 @@ class DashboardViewModel(app: Application) : AndroidViewModel(app) {
                 code = it.code,
                 name = it.displayName,
                 prefKey = it.prefKey,
-                enabled = AppPrefs.isWalletEnabled(ctx, it.prefKey, it.legacyPrefKeys)
+                enabled = AppPrefs.isWalletEnabled(ctx, it.prefKey, it.legacyPrefKeys),
+                packageName = it.packageName,
+                currency = it.defaultCurrency
             )
         }
     }
