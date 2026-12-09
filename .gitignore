@@ -1,0 +1,108 @@
+# ================ Gradle ================
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build.gradle.kts
+!**/src/**/build.gradle.kts
+
+# ================ IntelliJ / Android Studio ================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+*.hprof
+
+# ================ OS ================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# ================ Local config (secrets, keystores, local.properties) ================
+local.properties
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+gradle.properties.local
+
+# ================ Kotlin / KSP / KAPT ================
+*.apk
+*.ap_
+*.aab
+*.aar
+*.class
+*.dex
+*.jar
+*.so
+*.o
+*.obj
+*.egg
+*.egg-info/
+*.log
+*.orig
+*.patch
+
+# ================ Generated ================
+/app/build/
+/build/
+/**/build/
+/**/generated/
+/**/captures/
+/**/*.hprof
+
+# ================ Test reports ================
+/**/test-results/
+/**/reports/
+
+# ================ Gradle daemon / cache ================
+/.gradle/
+/**/.gradle/
+
+# ================ Kotlin compiler cache ================
+*.klib
+*.ksp
+.kspCaches/
+
+# ================ Compose / Preview ================
+/**/.compose/
+
+# ================ Firebase / Google Services (si se usa) ================
+google-services.json
+google-services.xml
+
+# ================ Fastlane / Deploy ================
+/fastlane/report.xml
+/fastlane/Preview.html
+/fastlane/screenshots/**/*.png
+/fastlane/test_output
+
+# ================ Misc ================
+*.bak
+*.tmp
+*.temp
+*.swp
+*~
+*.orig
+*.retry
+
+# ================ OS/Editor temp ================
+*.log
+*.nav
+*.main
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# ================ Android Profiler ================
+*.hprof
+*.trace
+*.perfetto
+
+# ================ Local env (no commitear) ================
+.env
+.env.local
+.env.*.local

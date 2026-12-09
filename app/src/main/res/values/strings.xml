@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Paylife</string>
+    <string name="notification_listener_label">Monitor de cobros Paylife</string>
+</resources>
