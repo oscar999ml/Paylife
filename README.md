@@ -9,7 +9,8 @@ App Android nativa (Kotlin + Jetpack Compose) para detectar cobros de billeteras
 - Escucha notificaciones mediante `NotificationListenerService` (con permiso de “Acceso a notificaciones”).
 - Filtra 12 apps de pago/bancos: Yape BO/PE, Altoke, BNB, BCP, Banco Unión, Yasta, ZAS, Tigo Money, Mercado Pago, Takenos y Meru.
 - Extrae monto, moneda (BOB/PEN/USD) y nombre/remitente con reglas/regex.
-- Anuncia por voz en 4 modos: completo, solo monto, solo nombre o mínimo (TTS en español).
+- Anuncia por voz en 5 modos: completo, solo monto, solo nombre, mínimo o texto original de la notificación (TTS en español).
+- Reproduce el mensaje original desde el detalle de cada cobro con el botón "Escuchar mensaje original".
 - Guarda transacciones en Room (SQLite) con hash para evitar duplicados.
 - Historial con filtros (Hoy, Este mes, Mes anterior, Este año, Año anterior, Todo), vista lista o tabla y detalle en hoja inferior.
 - Exporta el historial a **CSV compatible con Excel/Google Sheets** (UTF-8 con BOM) por filtro o completo, guardando o compartiendo.

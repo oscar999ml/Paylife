@@ -146,7 +146,12 @@ class PaymentNotificationListener : NotificationListenerService() {
                 )
 
                 if (AppPrefs.isTtsEnabled(this@PaymentNotificationListener)) {
-                    val message = PaymentParser.speakMessage(parsed, AppPrefs.voiceMode(this@PaymentNotificationListener))
+                    val message = PaymentParser.speakMessage(
+                        parsed,
+                        AppPrefs.voiceMode(this@PaymentNotificationListener),
+                        title,
+                        combinedText
+                    )
                     tts?.speak(message)
                 }
             } catch (e: Exception) {

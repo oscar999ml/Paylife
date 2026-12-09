@@ -222,7 +222,12 @@ object PaymentParser {
     /**
      * Construye el mensaje de voz según lo que el usuario eligió en Ajustes > Voz.
      */
-    fun speakMessage(parsed: ParsedPayment, mode: VoiceMode = VoiceMode.FULL): String {
+    fun speakMessage(
+        parsed: ParsedPayment,
+        mode: VoiceMode = VoiceMode.FULL,
+        rawTitle: String = "",
+        rawText: String = ""
+    ): String {
         val amountText = formatAmountForSpeech(parsed.amount)
         val currencyText = when (parsed.currency) {
             "USD" -> if (parsed.amount == 1.0) "dólar" else "dólares"
@@ -241,7 +246,29 @@ object PaymentParser {
             } else {
                 "Pago recibido de $amountPart"
             }
+            VoiceMode.ORIGINAL -> {
+                val original = buildOriginalSpeech(rawTitle, rawText)
+                if (original.isNotBlank()) original else "Pago recibido de $amountPart"
+            }
         }
+    }
+
+    /** Prepara el texto crudo de la notificación para leerlo en voz alta sin URLs ni saltos raros. */
+    private fun buildOriginalSpeech(rawTitle: String, rawText: String): String {
+        val title = rawTitle.replace(Regex("\\s+"), " ").trim()
+        val body = rawText.replace(Regex("\\s+"), " ").trim()
+        val combined = when {
+            title.isBlank() -> body
+            body.isBlank() -> title
+            body.contains(title, ignoreCase = true) -> body
+            title.contains(body, ignoreCase = true) -> title
+            else -> "$title. $body"
+        }
+        return combined
+            .replace(Regex("https?://\\S+"), "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+            .take(280)
     }
 
     private fun formatAmountForSpeech(amount: Double): String {

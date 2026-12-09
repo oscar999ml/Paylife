@@ -199,7 +199,7 @@ class MainActivity : ComponentActivity() {
             val rowId = AppDatabase.get(applicationContext).paymentDao().insert(tx)
             if (rowId != -1L) {
                 MonitorForegroundService.updateStatus(applicationContext, "Último cobro: $amountStr $currency de $sender (${wallet.displayName})")
-                val msg = PaymentParser.speakMessage(parsed, AppPrefs.voiceMode(applicationContext))
+                val msg = PaymentParser.speakMessage(parsed, AppPrefs.voiceMode(applicationContext), title, text)
                 Log.i("SimulatePayment", "Speaking: $msg")
                 runOnUiThread { speakMessageNow(applicationContext, msg) }
             }
@@ -539,6 +539,7 @@ private fun TableCell(text: String, width: Dp) {
 @Composable
 private fun TransactionDetailSheet(tx: PaymentTransaction, onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val context = LocalContext.current
     val accent = avatarColor(tx.sourcePackage)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -616,14 +617,33 @@ private fun TransactionDetailSheet(tx: PaymentTransaction, onDismiss: () -> Unit
             DetailRow("Paquete de la app", tx.sourcePackage)
             DetailRow("Fecha y hora", "${formatDate(tx.timestamp)} • ${formatTimeShort(tx.timestamp)}")
             if (tx.rawTitle.isNotBlank()) DetailRow("Título original", tx.rawTitle)
-            if (tx.rawText.isNotBlank()) {
-                Spacer(Modifier.height(10.dp))
-                Surface(color = paylifeBackground(), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(12.dp)) {
-                        Text("TEXTO ORIGINAL", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp)
-                        Spacer(Modifier.height(4.dp))
-                        Text(tx.rawText, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
+            if (tx.rawTitle.isNotBlank() || tx.rawText.isNotBlank()) {
+                if (tx.rawText.isNotBlank()) {
+                    Spacer(Modifier.height(10.dp))
+                    Surface(color = paylifeBackground(), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text("TEXTO ORIGINAL", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp)
+                            Spacer(Modifier.height(4.dp))
+                            Text(tx.rawText, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
+                        }
                     }
+                }
+                Spacer(Modifier.height(14.dp))
+                OutlinedButton(
+                    onClick = {
+                        val original = listOf(tx.rawTitle, tx.rawText)
+                            .filter { it.isNotBlank() }
+                            .joinToString(". ")
+                            .replace(Regex("\\s+"), " ")
+                            .trim()
+                        if (original.isNotBlank()) speakMessageNow(context, original)
+                    },
+                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Escuchar mensaje original", fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -1247,6 +1267,8 @@ private fun PermissionHelpCard(onOpenBattery: () -> Unit, onOpenAppSettings: () 
 @Composable
 private fun VoiceSettingsCard(voiceMode: VoiceMode, onSelect: (VoiceMode) -> Unit, onTest: () -> Unit) {
     val sample = remember { ParsedPayment(sender = "Kevin Oscar Mamani Laura", amount = 50.0, currency = "BOB") }
+    val sampleTitle = "Yape: Kevin Oscar Mamani Laura te envió Bs 50.00"
+    val sampleText = "Recibiste Bs 50.00 de Kevin Oscar Mamani Laura. Ref: 123456"
     SectionCard {
         Text("Ajustes de voz", style = MaterialTheme.typography.titleMedium, color = paylifeOnSurface())
         Text("Elige qué se anuncia al recibir un cobro.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
@@ -1255,10 +1277,11 @@ private fun VoiceSettingsCard(voiceMode: VoiceMode, onSelect: (VoiceMode) -> Uni
         VoiceOptionRow("Solo monto", "Monto y moneda, sin nombre", VoiceMode.AMOUNT_ONLY, voiceMode, onSelect)
         VoiceOptionRow("Solo nombre", "Nombre del remitente, sin monto", VoiceMode.NAME_ONLY, voiceMode, onSelect)
         VoiceOptionRow("Mínimo", "Solo avisa que llegó un pago", VoiceMode.MINIMAL, voiceMode, onSelect)
+        VoiceOptionRow("Texto original", "Lee la notificación tal como llegó", VoiceMode.ORIGINAL, voiceMode, onSelect)
         Spacer(Modifier.height(8.dp))
         Surface(color = paylifeBackground(), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
             Text(
-                text = "Ejemplo: \u201C${PaymentParser.speakMessage(sample, voiceMode)}\u201D",
+                text = "Ejemplo: \u201C${PaymentParser.speakMessage(sample, voiceMode, sampleTitle, sampleText)}\u201D",
                 modifier = Modifier.padding(12.dp),
                 color = paylifeOnSurface(),
                 style = MaterialTheme.typography.bodySmall
@@ -1557,7 +1580,9 @@ private fun currencyPrefix(currency: String): String = when (currency.uppercase(
 
 private fun speakTest(context: Context) {
     val sample = ParsedPayment(sender = "Kevin Oscar Mamani Laura", amount = 50.0, currency = "BOB")
-    val msg = PaymentParser.speakMessage(sample, AppPrefs.voiceMode(context))
+    val title = "Yape: Kevin Oscar Mamani Laura te envió Bs 50.00"
+    val text = "Recibiste Bs 50.00 de Kevin Oscar Mamani Laura. Ref: 123456"
+    val msg = PaymentParser.speakMessage(sample, AppPrefs.voiceMode(context), title, text)
     speakMessageNow(context, msg)
 }
 

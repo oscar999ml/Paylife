@@ -14,5 +14,8 @@ enum class VoiceMode {
     NAME_ONLY,
 
     /** Solo avisa que llegó un pago (sin nombre ni monto). */
-    MINIMAL
+    MINIMAL,
+
+    /** Lee el texto original de la notificación, tal como llegó. */
+    ORIGINAL
 }
