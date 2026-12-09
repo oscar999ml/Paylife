@@ -101,7 +101,7 @@ object PaymentParser {
         }
 
         // Elegimos el nombre más completo (más palabras y luego más largo),
-        // para preferir "Kevin Oscar Mamani Laura" antes que "Kevin Os".
+        // para preferir "Nombre Completo Apellido" antes que "Nombre Co".
         pickBestName(strong)?.let { return it }
 
         // 3) Fallbacks más laxos.

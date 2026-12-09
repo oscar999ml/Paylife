@@ -153,6 +153,7 @@ import com.example.pastelpaylife1.ui.theme.paylifeOutline
 import com.example.pastelpaylife1.ui.theme.paylifeOutlineVariant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -1266,9 +1267,12 @@ private fun PermissionHelpCard(onOpenBattery: () -> Unit, onOpenAppSettings: () 
 
 @Composable
 private fun VoiceSettingsCard(voiceMode: VoiceMode, onSelect: (VoiceMode) -> Unit, onTest: () -> Unit) {
-    val sample = remember { ParsedPayment(sender = "Kevin Oscar Mamani Laura", amount = 50.0, currency = "BOB") }
-    val sampleTitle = "Yape: Kevin Oscar Mamani Laura te envió Bs 50.00"
-    val sampleText = "Recibiste Bs 50.00 de Kevin Oscar Mamani Laura. Ref: 123456"
+    // Nombre famoso aleatorio solo para las pruebas (no es dato real de nadie).
+    val sampleSender = remember { testSenderNames.random() }
+    val sample = remember { ParsedPayment(sender = sampleSender, amount = 50.0, currency = "BOB") }
+    val sampleTitle = remember { "Yape: $sampleSender te envió Bs 50.00" }
+    val sampleText = remember { "Recibiste Bs 50.00 de $sampleSender. Ref: 123456" }
+    val testGate = rememberVoiceTestGate(onTest)
     SectionCard {
         Text("Ajustes de voz", style = MaterialTheme.typography.titleMedium, color = paylifeOnSurface())
         Text("Elige qué se anuncia al recibir un cobro.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
@@ -1288,13 +1292,41 @@ private fun VoiceSettingsCard(voiceMode: VoiceMode, onSelect: (VoiceMode) -> Uni
             )
         }
         Spacer(Modifier.height(10.dp))
-        Button(onClick = onTest, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = paylifePrimary())) {
+        Button(
+            onClick = testGate.onClick,
+            enabled = !testGate.coolingDown,
+            modifier = Modifier.fillMaxWidth().height(48.dp),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = paylifePrimary())
+        ) {
             Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text("Probar voz", fontWeight = FontWeight.SemiBold)
+            Text(if (testGate.coolingDown) "Reproduciendo…" else "Probar voz", fontWeight = FontWeight.SemiBold)
         }
     }
 }
+
+/**
+ * Evita que el botón de prueba de voz se dispare varias veces seguidas:
+ * se bloquea durante 2 segundos después de cada pulsación.
+ */
+@Composable
+private fun rememberVoiceTestGate(onTest: () -> Unit): VoiceTestGate {
+    var coolingDown by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    return VoiceTestGate(coolingDown) {
+        if (!coolingDown) {
+            onTest()
+            coolingDown = true
+            scope.launch {
+                delay(2_000)
+                coolingDown = false
+            }
+        }
+    }
+}
+
+private class VoiceTestGate(val coolingDown: Boolean, val onClick: () -> Unit)
 
 @Composable
 private fun VoiceOptionRow(label: String, description: String, mode: VoiceMode, selected: VoiceMode, onSelect: (VoiceMode) -> Unit) {
@@ -1350,6 +1382,7 @@ private fun StatusRow(ok: Boolean, title: String, subtitle: String, actionLabel:
 
 @Composable
 fun ControlsCard(ttsEnabled: Boolean, serviceEnabled: Boolean, onTtsChange: (Boolean) -> Unit, onServiceChange: (Boolean) -> Unit, onTestVoice: () -> Unit) {
+    val testGate = rememberVoiceTestGate(onTestVoice)
     SectionCard {
         Text("Controles rápidos", style = MaterialTheme.typography.titleMedium, color = paylifeOnSurface())
         Spacer(Modifier.height(4.dp))
@@ -1377,8 +1410,15 @@ fun ControlsCard(ttsEnabled: Boolean, serviceEnabled: Boolean, onTtsChange: (Boo
             Switch(checked = ttsEnabled, onCheckedChange = onTtsChange, colors = SwitchDefaults.colors(checkedTrackColor = paylifePrimary(), checkedThumbColor = Color.White))
         }
         Spacer(Modifier.height(6.dp))
-        Button(onClick = onTestVoice, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = paylifePrimary())) {
-            Icon(Icons.Rounded.NotificationsActive, contentDescription = null); Spacer(Modifier.width(8.dp)); Text("Probar voz", fontWeight = FontWeight.SemiBold)
+        Button(
+            onClick = testGate.onClick,
+            enabled = !testGate.coolingDown,
+            modifier = Modifier.fillMaxWidth().height(48.dp),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = paylifePrimary())
+        ) {
+            Icon(Icons.Rounded.NotificationsActive, contentDescription = null); Spacer(Modifier.width(8.dp))
+            Text(if (testGate.coolingDown) "Reproduciendo…" else "Probar voz", fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -1579,12 +1619,28 @@ private fun currencyPrefix(currency: String): String = when (currency.uppercase(
 }
 
 private fun speakTest(context: Context) {
-    val sample = ParsedPayment(sender = "Kevin Oscar Mamani Laura", amount = 50.0, currency = "BOB")
-    val title = "Yape: Kevin Oscar Mamani Laura te envió Bs 50.00"
-    val text = "Recibiste Bs 50.00 de Kevin Oscar Mamani Laura. Ref: 123456"
+    // Nombres de famosos aleatorios, solo para la prueba de voz.
+    val sender = testSenderNames.random()
+    val sample = ParsedPayment(sender = sender, amount = 50.0, currency = "BOB")
+    val title = "Yape: $sender te envió Bs 50.00"
+    val text = "Recibiste Bs 50.00 de $sender. Ref: 123456"
     val msg = PaymentParser.speakMessage(sample, AppPrefs.voiceMode(context), title, text)
     speakMessageNow(context, msg)
 }
+
+/** Nombres ficticios de famosos usados únicamente en los ejemplos y pruebas de voz. */
+private val testSenderNames = listOf(
+    "Will Smith",
+    "Shakira",
+    "Lionel Messi",
+    "Keanu Reeves",
+    "Taylor Swift",
+    "Dwayne Johnson",
+    "Emma Watson",
+    "Tom Holland",
+    "Sofía Vergara",
+    "Bad Bunny"
+)
 
 private fun buildDiagnosticReport(context: Context): String {
     val appVersion = try {

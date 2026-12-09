@@ -11,6 +11,7 @@ App Android nativa (Kotlin + Jetpack Compose) para detectar cobros de billeteras
 - Extrae monto, moneda (BOB/PEN/USD) y nombre/remitente con reglas/regex.
 - Anuncia por voz en 5 modos: completo, solo monto, solo nombre, mínimo o texto original de la notificación (TTS en español).
 - Reproduce el mensaje original desde el detalle de cada cobro con el botón "Escuchar mensaje original".
+- Las pruebas de voz usan nombres de famosos ficticios y se bloquean 2 s entre pulsaciones para evitar repeticiones.
 - Guarda transacciones en Room (SQLite) con hash para evitar duplicados.
 - Historial con filtros (Hoy, Este mes, Mes anterior, Este año, Año anterior, Todo), vista lista o tabla y detalle en hoja inferior.
 - Exporta el historial a **CSV compatible con Excel/Google Sheets** (UTF-8 con BOM) por filtro o completo, guardando o compartiendo.
