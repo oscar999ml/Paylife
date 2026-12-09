@@ -117,16 +117,27 @@ import com.example.pastelpaylife1.service.PaymentParser
 import com.example.pastelpaylife1.service.SupportedWallets
 import com.example.pastelpaylife1.ui.DashboardViewModel
 import com.example.pastelpaylife1.ui.HistoryPeriod
-import com.example.pastelpaylife1.ui.theme.CreamBg
-import com.example.pastelpaylife1.ui.theme.Ink
-import com.example.pastelpaylife1.ui.theme.InkSoft
-import com.example.pastelpaylife1.ui.theme.Lavender
-import com.example.pastelpaylife1.ui.theme.Mint
-import com.example.pastelpaylife1.ui.theme.MintDark
-import com.example.pastelpaylife1.ui.theme.Peach
 import com.example.pastelpaylife1.ui.theme.PaylifeTheme
-import com.example.pastelpaylife1.ui.theme.Rose
-import com.example.pastelpaylife1.ui.theme.SurfaceWhite
+import com.example.pastelpaylife1.ui.theme.paylifeBackground
+import com.example.pastelpaylife1.ui.theme.paylifeSurface
+import com.example.pastelpaylife1.ui.theme.paylifeSurfaceContainer
+import com.example.pastelpaylife1.ui.theme.paylifeSurfaceContainerHigh
+import com.example.pastelpaylife1.ui.theme.paylifePrimary
+import com.example.pastelpaylife1.ui.theme.paylifePrimaryContainer
+import com.example.pastelpaylife1.ui.theme.paylifeOnPrimaryContainer
+import com.example.pastelpaylife1.ui.theme.paylifeSecondary
+import com.example.pastelpaylife1.ui.theme.paylifeSecondaryContainer
+import com.example.pastelpaylife1.ui.theme.paylifeOnSecondaryContainer
+import com.example.pastelpaylife1.ui.theme.paylifeTertiary
+import com.example.pastelpaylife1.ui.theme.paylifeTertiaryContainer
+import com.example.pastelpaylife1.ui.theme.paylifeOnTertiaryContainer
+import com.example.pastelpaylife1.ui.theme.paylifeError
+import com.example.pastelpaylife1.ui.theme.paylifeErrorContainer
+import com.example.pastelpaylife1.ui.theme.paylifeOnErrorContainer
+import com.example.pastelpaylife1.ui.theme.paylifeOnSurface
+import com.example.pastelpaylife1.ui.theme.paylifeOnSurfaceVariant
+import com.example.pastelpaylife1.ui.theme.paylifeOutline
+import com.example.pastelpaylife1.ui.theme.paylifeOutlineVariant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -195,9 +206,9 @@ fun AppRoot(vm: DashboardViewModel) {
     var selected by rememberSaveable { mutableIntStateOf(0) }
 
     Scaffold(
-        containerColor = CreamBg,
+        containerColor = paylifeBackground(),
         bottomBar = {
-            NavigationBar(containerColor = SurfaceWhite, tonalElevation = 2.dp) {
+            NavigationBar(containerColor = paylifeSurface(), tonalElevation = 2.dp) {
                 items.forEachIndexed { index, item ->
                     NavigationBarItem(
                         selected = selected == index,
@@ -205,11 +216,11 @@ fun AppRoot(vm: DashboardViewModel) {
                         icon = { Icon(item.icon, contentDescription = item.label) },
                         label = { Text(item.label) },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Ink,
-                            selectedTextColor = Ink,
-                            indicatorColor = Lavender,
-                            unselectedIconColor = InkSoft,
-                            unselectedTextColor = InkSoft
+                            selectedIconColor = paylifeOnSurface(),
+                            selectedTextColor = paylifeOnSurface(),
+                            indicatorColor = paylifePrimaryContainer(),
+                            unselectedIconColor = paylifeOnSurfaceVariant(),
+                            unselectedTextColor = paylifeOnSurfaceVariant()
                         )
                     )
                 }
@@ -253,25 +264,25 @@ fun HomeScreen(vm: DashboardViewModel, modifier: Modifier = Modifier, onGoHistor
 
     Scaffold(
         modifier = modifier,
-        containerColor = CreamBg,
+        containerColor = paylifeBackground(),
         topBar = {
             TopAppBar(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
-                            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(Lavender),
+                            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(paylifePrimaryContainer()),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = Ink)
+                            Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = paylifeOnSurface())
                         }
                         Spacer(Modifier.width(12.dp))
                         Column {
-                            Text("Paylife", fontWeight = FontWeight.ExtraBold, color = Ink, fontSize = 22.sp)
-                            Text("Tus cobros, anunciados al instante", style = MaterialTheme.typography.labelSmall, color = InkSoft)
+                            Text("Paylife", fontWeight = FontWeight.ExtraBold, color = paylifeOnSurface(), fontSize = 22.sp)
+                            Text("Tus cobros, anunciados al instante", style = MaterialTheme.typography.labelSmall, color = paylifeOnSurfaceVariant())
                         }
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = CreamBg)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = paylifeBackground())
             )
         }
     ) { inner ->
@@ -304,7 +315,7 @@ fun HomeScreen(vm: DashboardViewModel, modifier: Modifier = Modifier, onGoHistor
             }
             item {
                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text("Últimos cobros", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Ink)
+                    Text("Últimos cobros", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
                     OutlinedButton(onClick = onGoHistory, shape = RoundedCornerShape(12.dp)) { Text("Ver historial") }
                 }
             }
@@ -341,26 +352,26 @@ fun HistoryScreen(vm: DashboardViewModel, modifier: Modifier = Modifier) {
 
     Scaffold(
         modifier = modifier,
-        containerColor = CreamBg,
+        containerColor = paylifeBackground(),
         topBar = {
             TopAppBar(
-                title = { Text("Historial de cobros", fontWeight = FontWeight.Bold, color = Ink) },
+                title = { Text("Historial de cobros", fontWeight = FontWeight.Bold, color = paylifeOnSurface()) },
                 actions = {
                     IconButton(onClick = { showTable = !showTable }) {
                         Icon(
                             imageVector = if (showTable) Icons.Rounded.ViewList else Icons.Rounded.TableChart,
                             contentDescription = if (showTable) "Ver lista" else "Ver tabla",
-                            tint = InkSoft
+                            tint = paylifeOnSurfaceVariant()
                         )
                     }
                     IconButton(onClick = { showExport = true }) {
-                        Icon(Icons.Rounded.FileDownload, contentDescription = "Exportar", tint = InkSoft)
+                        Icon(Icons.Rounded.FileDownload, contentDescription = "Exportar", tint = paylifeOnSurfaceVariant())
                     }
                     IconButton(onClick = { confirmClear = true }) {
-                        Icon(Icons.Rounded.DeleteOutline, contentDescription = "Limpiar historial", tint = InkSoft)
+                        Icon(Icons.Rounded.DeleteOutline, contentDescription = "Limpiar historial", tint = paylifeOnSurfaceVariant())
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = CreamBg)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = paylifeBackground())
             )
         }
     ) { inner ->
@@ -371,11 +382,11 @@ fun HistoryScreen(vm: DashboardViewModel, modifier: Modifier = Modifier) {
             item { Spacer(Modifier.height(4.dp)) }
             item { PeriodFilterChips(selected = history.period, onSelect = { vm.setHistoryPeriod(it) }) }
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = Lavender.copy(alpha = 0.35f)), shape = RoundedCornerShape(16.dp)) {
+                Card(colors = CardDefaults.cardColors(containerColor = paylifePrimaryContainer().copy(alpha = 0.35f)), shape = RoundedCornerShape(16.dp)) {
                     Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${history.period.label}: ${history.count} cobros", color = Ink, fontWeight = FontWeight.Medium)
+                        Text("${history.period.label}: ${history.count} cobros", color = paylifeOnSurface(), fontWeight = FontWeight.Medium)
                         Spacer(Modifier.weight(1f))
-                        Text(formatAmount(history.total), color = Ink, fontWeight = FontWeight.Bold)
+                        Text(formatAmount(history.total), color = paylifeOnSurface(), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -449,10 +460,10 @@ private fun PeriodFilterChips(selected: HistoryPeriod, onSelect: (HistoryPeriod)
                 onClick = { onSelect(period) },
                 label = { Text(period.label) },
                 colors = FilterChipDefaults.filterChipColors(
-                    containerColor = SurfaceWhite,
-                    selectedContainerColor = Lavender,
-                    labelColor = Ink,
-                    selectedLabelColor = Ink
+                    containerColor = paylifeSurface(),
+                    selectedContainerColor = paylifePrimaryContainer(),
+                    labelColor = paylifeOnSurface(),
+                    selectedLabelColor = paylifeOnSurface()
                 )
             )
         }
@@ -462,9 +473,9 @@ private fun PeriodFilterChips(selected: HistoryPeriod, onSelect: (HistoryPeriod)
 @Composable
 private fun TransactionsTable(txs: List<PaymentTransaction>, onRowClick: (PaymentTransaction) -> Unit) {
     val scroll = rememberScrollState()
-    Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.horizontalScroll(scroll)) {
-            Row(Modifier.background(Lavender.copy(alpha = 0.45f)).padding(vertical = 8.dp)) {
+            Row(Modifier.background(paylifePrimaryContainer().copy(alpha = 0.45f)).padding(vertical = 8.dp)) {
                 TableHeaderCell("Fecha", 92.dp)
                 TableHeaderCell("Hora", 62.dp)
                 TableHeaderCell("Remitente", 200.dp)
@@ -494,7 +505,7 @@ private fun TableHeaderCell(text: String, width: Dp) {
         modifier = Modifier.width(width).padding(horizontal = 10.dp),
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.SemiBold,
-        color = Ink
+        color = paylifeOnSurface()
     )
 }
 
@@ -504,7 +515,7 @@ private fun TableCell(text: String, width: Dp) {
         text = text,
         modifier = Modifier.width(width).padding(horizontal = 10.dp),
         style = MaterialTheme.typography.bodySmall,
-        color = Ink,
+        color = paylifeOnSurface(),
         maxLines = 3,
         overflow = TextOverflow.Ellipsis
     )
@@ -515,7 +526,7 @@ private fun TransactionDetailDialog(tx: PaymentTransaction, onDismiss: () -> Uni
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } },
-        title = { Text("Detalle del cobro", fontWeight = FontWeight.SemiBold, color = Ink) },
+        title = { Text("Detalle del cobro", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface()) },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()).padding(top = 4.dp),
@@ -537,8 +548,8 @@ private fun TransactionDetailDialog(tx: PaymentTransaction, onDismiss: () -> Uni
 @Composable
 private fun DetailRow(label: String, value: String) {
     Column {
-        Text(label, color = InkSoft, style = MaterialTheme.typography.labelSmall)
-        Text(value, color = Ink, style = MaterialTheme.typography.bodySmall)
+        Text(label, color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.labelSmall)
+        Text(value, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -557,7 +568,7 @@ private fun ExportDialog(
         title = { Text("Exportar historial") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("CSV compatible con Excel y Google Sheets.", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+                Text("CSV compatible con Excel y Google Sheets.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
                 OutlinedButton(onClick = onSaveFiltered, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { Text("Guardar archivo (filtrado)") }
                 OutlinedButton(onClick = onSaveAll, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { Text("Guardar archivo (todo)") }
                 OutlinedButton(onClick = onShareFiltered, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) { Text("Compartir (filtrado)") }
@@ -629,22 +640,22 @@ fun WalletsScreen(vm: DashboardViewModel, modifier: Modifier = Modifier) {
     val state by vm.uiState.collectAsState()
     Scaffold(
         modifier = modifier,
-        containerColor = CreamBg,
-        topBar = { TopAppBar(title = { Text("Billeteras", fontWeight = FontWeight.Bold, color = Ink) }, colors = TopAppBarDefaults.topAppBarColors(containerColor = CreamBg)) }
+        containerColor = paylifeBackground(),
+        topBar = { TopAppBar(title = { Text("Billeteras", fontWeight = FontWeight.Bold, color = paylifeOnSurface()) }, colors = TopAppBarDefaults.topAppBarColors(containerColor = paylifeBackground())) }
     ) { inner ->
         LazyColumn(modifier = Modifier.fillMaxSize().padding(inner).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item { Spacer(Modifier.height(4.dp)) }
-            item { Text("Elige qué apps de pago se monitorean. Si una billetera no aparece aquí, dímela y la agrego.", color = InkSoft, style = MaterialTheme.typography.bodyMedium) }
+            item { Text("Elige qué apps de pago se monitorean. Si una billetera no aparece aquí, dímela y la agrego.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodyMedium) }
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(20.dp)) {
+                Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(20.dp)) {
                     Column(Modifier.padding(16.dp)) {
                         state.wallets.forEachIndexed { index, w ->
                             Row(modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(w.name, color = Ink, fontWeight = FontWeight.Medium)
-                                    Text(if (w.enabled) "Monitoreando" else "Desactivada", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+                                    Text(w.name, color = paylifeOnSurface(), fontWeight = FontWeight.Medium)
+                                    Text(if (w.enabled) "Monitoreando" else "Desactivada", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
                                 }
-                                Switch(checked = w.enabled, onCheckedChange = { vm.setWalletEnabled(w.prefKey, it) }, colors = SwitchDefaults.colors(checkedTrackColor = MintDark))
+                                Switch(checked = w.enabled, onCheckedChange = { vm.setWalletEnabled(w.prefKey, it) }, colors = SwitchDefaults.colors(checkedTrackColor = paylifeSecondary()))
                             }
                             if (index < state.wallets.lastIndex) HorizontalDivider(color = Color(0xFFF0EBF8))
                         }
@@ -690,16 +701,16 @@ fun SettingsScreen(vm: DashboardViewModel, modifier: Modifier = Modifier) {
     var showHelp by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         modifier = modifier,
-        containerColor = CreamBg,
+        containerColor = paylifeBackground(),
         topBar = {
             TopAppBar(
-                title = { Text("Ajustes", fontWeight = FontWeight.Bold, color = Ink) },
+                title = { Text("Ajustes", fontWeight = FontWeight.Bold, color = paylifeOnSurface()) },
                 actions = {
                     IconButton(onClick = { showHelp = !showHelp }) {
-                        Icon(Icons.Rounded.Info, contentDescription = "Ayuda de permisos", tint = InkSoft)
+                        Icon(Icons.Rounded.Info, contentDescription = "Ayuda de permisos", tint = paylifeOnSurfaceVariant())
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = CreamBg)
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = paylifeBackground())
             )
         }
     ) { inner ->
@@ -728,24 +739,24 @@ fun SettingsScreen(vm: DashboardViewModel, modifier: Modifier = Modifier) {
             }
             item { VoiceSettingsCard(voiceMode = voiceMode, onSelect = { voiceMode = it; AppPrefs.setVoiceMode(context, it) }, onTest = { speakTest(context) }) }
             item {
-                Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(20.dp)) {
+                Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(20.dp)) {
                     Column(Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Text("Diagnóstico", fontWeight = FontWeight.SemiBold, color = Ink, modifier = Modifier.weight(1f))
+                                        Text("Diagnóstico", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface(), modifier = Modifier.weight(1f))
                             IconButton(onClick = { diag = AppPrefs.lastDiagnostic(context); listenerConnected = AppPrefs.isListenerConnected(context) }) {
-                                Icon(Icons.Rounded.Refresh, contentDescription = "Actualizar", tint = InkSoft)
+                                Icon(Icons.Rounded.Refresh, contentDescription = "Actualizar", tint = paylifeOnSurfaceVariant())
                             }
                         }
-                        Text("Última notificación de billetera detectada:", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+                        Text("Última notificación de billetera detectada:", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
                         Spacer(Modifier.height(6.dp))
-                        Surface(color = CreamBg, shape = RoundedCornerShape(12.dp)) {
-                            Text(diag, modifier = Modifier.padding(12.dp), color = Ink, style = MaterialTheme.typography.bodySmall)
+                        Surface(color = paylifeBackground(), shape = RoundedCornerShape(12.dp)) {
+                            Text(diag, modifier = Modifier.padding(12.dp), color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
                         }
                         Spacer(Modifier.height(8.dp))
-                        Text("Si el permiso está activo pero no detecta pagos: usa 'Forzar reconexión'. Si sigue igual, desactiva Paylife en 'Acceso a notificaciones', vuelve a activarlo y regresa a la app (esto obliga a MIUI/Android a re-vincular el lector).", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+                        Text("Si el permiso está activo pero no detecta pagos: usa 'Forzar reconexión'. Si sigue igual, desactiva Paylife en 'Acceso a notificaciones', vuelve a activarlo y regresa a la app (esto obliga a MIUI/Android a re-vincular el lector).", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
                         Spacer(Modifier.height(12.dp))
-                        Text("Reporte técnico (para soporte)", color = Ink, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium)
-                        Text("Si una billetera no suena o no detecta, copia/comparte este reporte. Incluye paquete y diagnóstico (montos enmascarados).", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+                        Text("Reporte técnico (para soporte)", color = paylifeOnSurface(), fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium)
+                        Text("Si una billetera no suena o no detecta, copia/comparte este reporte. Incluye paquete y diagnóstico (montos enmascarados).", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                             OutlinedButton(onClick = { copyDiagnosticReport(context) }, shape = RoundedCornerShape(12.dp), modifier = Modifier.weight(1f)) { Text("Copiar reporte") }
@@ -762,12 +773,12 @@ fun SettingsScreen(vm: DashboardViewModel, modifier: Modifier = Modifier) {
 @Composable
 private fun QuickStatusCard(notifAccess: Boolean, listenerConnected: Boolean, batteryIgnored: Boolean, postNotifGranted: Boolean, onFixPermissions: () -> Unit) {
     val ok = notifAccess && listenerConnected && batteryIgnored && (postNotifGranted || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
-    Card(colors = CardDefaults.cardColors(containerColor = if (ok) Mint.copy(alpha = 0.35f) else Peach.copy(alpha = 0.45f)), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = if (ok) paylifeSecondaryContainer().copy(alpha = 0.35f) else paylifeTertiaryContainer().copy(alpha = 0.45f)), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(imageVector = if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.WarningAmber, contentDescription = null, tint = if (ok) MintDark else Ink, modifier = Modifier.size(28.dp))
+            Icon(imageVector = if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.WarningAmber, contentDescription = null, tint = if (ok) paylifeSecondary() else paylifeOnSurface(), modifier = Modifier.size(28.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(if (ok) "Monitor listo" else "Revisar configuración", fontWeight = FontWeight.SemiBold, color = Ink)
+                Text(if (ok) "Monitor listo" else "Revisar configuración", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
                 Text(
                     when {
                         !notifAccess -> "Activa el acceso a notificaciones para leer cobros."
@@ -776,7 +787,7 @@ private fun QuickStatusCard(notifAccess: Boolean, listenerConnected: Boolean, ba
                         !postNotifGranted && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> "Falta permitir la notificación del servicio."
                         else -> "Escuchando cobros en segundo plano."
                     },
-                    color = InkSoft, style = MaterialTheme.typography.bodySmall
+                    color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall
                 )
             }
             if (!ok) { Spacer(Modifier.width(8.dp)); OutlinedButton(onClick = onFixPermissions, shape = RoundedCornerShape(12.dp)) { Text("Ver") } }
@@ -786,23 +797,23 @@ private fun QuickStatusCard(notifAccess: Boolean, listenerConnected: Boolean, ba
 
 @Composable
 fun SummaryCard(todayTotal: Double, todayCount: Int) {
-    Card(colors = CardDefaults.cardColors(containerColor = Lavender), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifePrimaryContainer()), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(20.dp)) {
-            Text("Total de hoy", color = Ink.copy(alpha = 0.8f), style = MaterialTheme.typography.labelLarge)
+            Text("Total de hoy", color = paylifeOnSurface().copy(alpha = 0.8f), style = MaterialTheme.typography.labelLarge)
             Spacer(Modifier.height(6.dp))
-            Text(text = "Bs ${formatAmount(todayTotal)}", color = Ink, fontSize = 34.sp, fontWeight = FontWeight.ExtraBold)
+            Text(text = "Bs ${formatAmount(todayTotal)}", color = paylifeOnSurface(), fontSize = 34.sp, fontWeight = FontWeight.ExtraBold)
             Spacer(Modifier.height(8.dp))
-            Text(text = "$todayCount cobro${if (todayCount == 1) "" else "s"} detectado${if (todayCount == 1) "" else "s"} hoy", color = Ink.copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium)
+            Text(text = "$todayCount cobro${if (todayCount == 1) "" else "s"} detectado${if (todayCount == 1) "" else "s"} hoy", color = paylifeOnSurface().copy(alpha = 0.8f), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
 
 @Composable
 fun StatusSection(notifAccess: Boolean, batteryIgnored: Boolean, postNotifGranted: Boolean, listenerConnected: Boolean, onOpenNotifAccess: () -> Unit, onOpenBattery: () -> Unit, onRequestPostNotif: () -> Unit, onRebind: () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Permisos y estado", fontWeight = FontWeight.SemiBold, color = Ink)
-            Text("Para que funcione con la pantalla apagada, habilita esto:", style = MaterialTheme.typography.bodySmall, color = InkSoft)
+            Text("Permisos y estado", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
+            Text("Para que funcione con la pantalla apagada, habilita esto:", style = MaterialTheme.typography.bodySmall, color = paylifeOnSurfaceVariant())
             StatusRow(ok = notifAccess, title = "Acceso a notificaciones", subtitle = if (notifAccess) "Permiso activo en el sistema" else "Requerido para detectar pagos", actionLabel = if (notifAccess) "Abrir" else "Activar", onClick = onOpenNotifAccess, enabled = true)
             StatusRow(ok = listenerConnected, title = "Lector conectado", subtitle = if (listenerConnected) "El servicio está recibiendo notificaciones" else "Permiso activo pero sin conexión: fuerza reconexión", actionLabel = "Reconectar", onClick = onRebind, enabled = true)
             StatusRow(ok = batteryIgnored, title = "Sin optimización de batería", subtitle = if (batteryIgnored) "Excluida: el sistema no la cerrará" else "Evita que Android cierre el monitor", actionLabel = if (batteryIgnored) "Listo" else "Permitir", onClick = onOpenBattery, enabled = !batteryIgnored)
@@ -810,8 +821,8 @@ fun StatusSection(notifAccess: Boolean, batteryIgnored: Boolean, postNotifGrante
                 StatusRow(ok = postNotifGranted, title = "Notificación del servicio", subtitle = if (postNotifGranted) "Permitida" else "Necesaria para mostrar el monitor activo", actionLabel = if (postNotifGranted) "Listo" else "Permitir", onClick = onRequestPostNotif, enabled = !postNotifGranted)
             }
             if (!notifAccess || (notifAccess && !listenerConnected)) {
-                Surface(color = Peach.copy(alpha = 0.45f), shape = RoundedCornerShape(12.dp)) {
-                    Text("Tip MIUI/Android: si ya diste permiso pero no detecta pagos, pulsa 'Reconectar'. Si sigue igual, desactiva Paylife en 'Acceso a notificaciones', vuelve a activarlo y regresa a la app.", modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodySmall, color = Ink)
+                Surface(color = paylifeTertiaryContainer().copy(alpha = 0.45f), shape = RoundedCornerShape(12.dp)) {
+                    Text("Tip MIUI/Android: si ya diste permiso pero no detecta pagos, pulsa 'Reconectar'. Si sigue igual, desactiva Paylife en 'Acceso a notificaciones', vuelve a activarlo y regresa a la app.", modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.bodySmall, color = paylifeOnSurface())
                 }
             }
         }
@@ -820,29 +831,29 @@ fun StatusSection(notifAccess: Boolean, batteryIgnored: Boolean, postNotifGrante
 
 @Composable
 private fun PermissionHelpCard(onOpenBattery: () -> Unit, onOpenAppSettings: () -> Unit, onOpenAutostart: () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = Lavender.copy(alpha = 0.25f)), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifePrimaryContainer().copy(alpha = 0.25f)), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Ayuda de permisos (para que no la cierren)", fontWeight = FontWeight.SemiBold, color = Ink)
-            Text("Esta app necesita escuchar notificaciones de pago todo el tiempo. En algunos teléfonos debes dar permisos extra:", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+            Text("Ayuda de permisos (para que no la cierren)", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
+            Text("Esta app necesita escuchar notificaciones de pago todo el tiempo. En algunos teléfonos debes dar permisos extra:", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
 
-            Text("Xiaomi / Redmi / POCO (MIUI / HyperOS)", fontWeight = FontWeight.Medium, color = Ink, style = MaterialTheme.typography.bodySmall)
-            Text("1) Inicio automático: ACTIVADO.\n2) Batería: Sin restricciones (Ajustes > Apps > esta app > Ahorro de batería).\n3) En Recientes, mantén presionada la app y toca el candado 🔒.", color = Ink, style = MaterialTheme.typography.bodySmall)
+            Text("Xiaomi / Redmi / POCO (MIUI / HyperOS)", fontWeight = FontWeight.Medium, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
+            Text("1) Inicio automático: ACTIVADO.\n2) Batería: Sin restricciones (Ajustes > Apps > esta app > Ahorro de batería).\n3) En Recientes, mantén presionada la app y toca el candado 🔒.", color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
 
-            Text("Samsung (One UI)", fontWeight = FontWeight.Medium, color = Ink, style = MaterialTheme.typography.bodySmall)
-            Text("1) Ajustes > Apps > esta app > Batería > No restringido.\n2) Desactiva 'Pausar actividad si no se usa' si aparece.", color = Ink, style = MaterialTheme.typography.bodySmall)
+            Text("Samsung (One UI)", fontWeight = FontWeight.Medium, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
+            Text("1) Ajustes > Apps > esta app > Batería > No restringido.\n2) Desactiva 'Pausar actividad si no se usa' si aparece.", color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
 
-            Text("Motorola / Pixel / Android", fontWeight = FontWeight.Medium, color = Ink, style = MaterialTheme.typography.bodySmall)
-            Text("1) Info de la app > Uso de batería > Sin restricciones / No restringida.", color = Ink, style = MaterialTheme.typography.bodySmall)
+            Text("Motorola / Pixel / Android", fontWeight = FontWeight.Medium, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
+            Text("1) Info de la app > Uso de batería > Sin restricciones / No restringida.", color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
 
-            Text("Huawei / Honor / Oppo / Realme", fontWeight = FontWeight.Medium, color = Ink, style = MaterialTheme.typography.bodySmall)
-            Text("1) Batería / Inicio de apps > desactiva gestión automática y permite Inicio automático, Inicio secundario y Ejecutar en segundo plano.", color = Ink, style = MaterialTheme.typography.bodySmall)
+            Text("Huawei / Honor / Oppo / Realme", fontWeight = FontWeight.Medium, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
+            Text("1) Batería / Inicio de apps > desactiva gestión automática y permite Inicio automático, Inicio secundario y Ejecutar en segundo plano.", color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = onOpenBattery, shape = RoundedCornerShape(12.dp), modifier = Modifier.weight(1f)) { Text("Batería") }
                 OutlinedButton(onClick = onOpenAutostart, shape = RoundedCornerShape(12.dp), modifier = Modifier.weight(1f)) { Text("Inicio automático") }
             }
             OutlinedButton(onClick = onOpenAppSettings, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) { Text("Abrir ajustes de la app") }
-            Text("Consejo: después de configurar, vuelve y confirma que 'Lector conectado' esté en verde.", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+            Text("Consejo: después de configurar, vuelve y confirma que 'Lector conectado' esté en verde.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -850,26 +861,26 @@ private fun PermissionHelpCard(onOpenBattery: () -> Unit, onOpenAppSettings: () 
 @Composable
 private fun VoiceSettingsCard(voiceMode: VoiceMode, onSelect: (VoiceMode) -> Unit, onTest: () -> Unit) {
     val sample = remember { ParsedPayment(sender = "Kevin Oscar Mamani Laura", amount = 50.0, currency = "BOB") }
-    Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(20.dp)) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(20.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text("Ajustes de voz", fontWeight = FontWeight.SemiBold, color = Ink)
-            Text("Elige qué se anuncia al recibir un cobro.", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+            Text("Ajustes de voz", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
+            Text("Elige qué se anuncia al recibir un cobro.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
             Spacer(Modifier.height(4.dp))
             VoiceOptionRow("Completo", "Monto y nombre del remitente", VoiceMode.FULL, voiceMode, onSelect)
             VoiceOptionRow("Solo monto", "Monto y moneda, sin nombre", VoiceMode.AMOUNT_ONLY, voiceMode, onSelect)
             VoiceOptionRow("Solo nombre", "Nombre del remitente, sin monto", VoiceMode.NAME_ONLY, voiceMode, onSelect)
             VoiceOptionRow("Mínimo", "Solo avisa que llegó un pago", VoiceMode.MINIMAL, voiceMode, onSelect)
             Spacer(Modifier.height(6.dp))
-            Surface(color = CreamBg, shape = RoundedCornerShape(12.dp)) {
+            Surface(color = paylifeBackground(), shape = RoundedCornerShape(12.dp)) {
                 Text(
                     text = "Ejemplo: \u201C${PaymentParser.speakMessage(sample, voiceMode)}\u201D",
                     modifier = Modifier.padding(12.dp),
-                    color = Ink,
+                    color = paylifeOnSurface(),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
             Spacer(Modifier.height(8.dp))
-            Button(onClick = onTest, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = Lavender, contentColor = Ink)) {
+            Button(onClick = onTest, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), colors = ButtonDefaults.buttonColors(containerColor = paylifePrimaryContainer(), contentColor = paylifeOnSurface())) {
                 Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
                 Text("Probar voz")
@@ -887,24 +898,24 @@ private fun VoiceOptionRow(label: String, description: String, mode: VoiceMode, 
         RadioButton(selected = selected == mode, onClick = { onSelect(mode) })
         Spacer(Modifier.width(4.dp))
         Column {
-            Text(label, color = Ink, fontWeight = FontWeight.Medium)
-            Text(description, color = InkSoft, style = MaterialTheme.typography.bodySmall)
+            Text(label, color = paylifeOnSurface(), fontWeight = FontWeight.Medium)
+            Text(description, color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
 
 @Composable
 private fun XiaomiTipsCard(onOpenAutostart: () -> Unit, onOpenAppSettings: () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Xiaomi / MIUI / HyperOS", fontWeight = FontWeight.SemiBold, color = Ink)
-            Text("En Xiaomi/Redmi/POCO, además de los permisos, activa esto para que no maten el monitor:", color = InkSoft, style = MaterialTheme.typography.bodySmall)
-            Text("1) Inicio automático: ACTIVADO\n2) Ahorro de batería: Sin restricciones\n3) En Recientes, bloquea la app con el candado (🔒)", color = Ink, style = MaterialTheme.typography.bodySmall)
+            Text("Xiaomi / MIUI / HyperOS", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
+            Text("En Xiaomi/Redmi/POCO, además de los permisos, activa esto para que no maten el monitor:", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
+            Text("1) Inicio automático: ACTIVADO\n2) Ahorro de batería: Sin restricciones\n3) En Recientes, bloquea la app con el candado (🔒)", color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 OutlinedButton(onClick = onOpenAutostart, shape = RoundedCornerShape(12.dp), modifier = Modifier.weight(1f)) { Text("Inicio automático") }
                 OutlinedButton(onClick = onOpenAppSettings, shape = RoundedCornerShape(12.dp), modifier = Modifier.weight(1f)) { Text("Ajustes app") }
             }
-            Text("Nota: el candado de Recientes no se puede activar por código; debes ponerlo manualmente.", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+            Text("Nota: el candado de Recientes no se puede activar por código; debes ponerlo manualmente.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
@@ -912,13 +923,13 @@ private fun XiaomiTipsCard(onOpenAutostart: () -> Unit, onOpenAppSettings: () ->
 @Composable
 private fun StatusRow(ok: Boolean, title: String, subtitle: String, actionLabel: String, onClick: () -> Unit, enabled: Boolean) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(if (ok) Mint else Rose.copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
-            Icon(imageVector = if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.WarningAmber, contentDescription = null, tint = Ink, modifier = Modifier.size(20.dp))
+        Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(if (ok) paylifeSecondaryContainer() else paylifeErrorContainer().copy(alpha = 0.5f)), contentAlignment = Alignment.Center) {
+            Icon(imageVector = if (ok) Icons.Rounded.CheckCircle else Icons.Rounded.WarningAmber, contentDescription = null, tint = paylifeOnSurface(), modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, color = Ink, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium)
-            Text(subtitle, color = InkSoft, style = MaterialTheme.typography.bodySmall)
+            Text(title, color = paylifeOnSurface(), fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodyMedium)
+            Text(subtitle, color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
         }
         Spacer(Modifier.width(10.dp))
         OutlinedButton(onClick = onClick, enabled = enabled, shape = RoundedCornerShape(12.dp)) { Text(actionLabel) }
@@ -927,34 +938,34 @@ private fun StatusRow(ok: Boolean, title: String, subtitle: String, actionLabel:
 
 @Composable
 fun ControlsCard(ttsEnabled: Boolean, serviceEnabled: Boolean, onTtsChange: (Boolean) -> Unit, onServiceChange: (Boolean) -> Unit, onTestVoice: () -> Unit) {
-    Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text("Controles rápidos", fontWeight = FontWeight.SemiBold, color = Ink)
+            Text("Controles rápidos", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(Lavender.copy(alpha = 0.35f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.PowerSettingsNew, contentDescription = null, tint = Ink, modifier = Modifier.size(20.dp))
+                Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(paylifePrimaryContainer().copy(alpha = 0.35f)), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.PowerSettingsNew, contentDescription = null, tint = paylifeOnSurface(), modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Monitor activo", color = Ink, fontWeight = FontWeight.Medium)
-                    Text("Escuchar notificaciones de pago", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+                    Text("Monitor activo", color = paylifeOnSurface(), fontWeight = FontWeight.Medium)
+                    Text("Escuchar notificaciones de pago", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
                 }
-                Switch(checked = serviceEnabled, onCheckedChange = onServiceChange, colors = SwitchDefaults.colors(checkedTrackColor = MintDark))
+                Switch(checked = serviceEnabled, onCheckedChange = onServiceChange, colors = SwitchDefaults.colors(checkedTrackColor = paylifeSecondary()))
             }
             HorizontalDivider(color = Color(0xFFF0EBF8))
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(Peach.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, tint = Ink, modifier = Modifier.size(20.dp))
+                Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(paylifeTertiaryContainer().copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, tint = paylifeOnSurface(), modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Voz (TTS)", color = Ink, fontWeight = FontWeight.Medium)
-                    Text("Anunciar el cobro en voz alta", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+                    Text("Voz (TTS)", color = paylifeOnSurface(), fontWeight = FontWeight.Medium)
+                    Text("Anunciar el cobro en voz alta", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
                 }
-                Switch(checked = ttsEnabled, onCheckedChange = onTtsChange, colors = SwitchDefaults.colors(checkedTrackColor = MintDark))
+                Switch(checked = ttsEnabled, onCheckedChange = onTtsChange, colors = SwitchDefaults.colors(checkedTrackColor = paylifeSecondary()))
             }
             Spacer(Modifier.height(2.dp))
-            Button(onClick = onTestVoice, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = Lavender, contentColor = Ink)) {
+            Button(onClick = onTestVoice, modifier = Modifier.fillMaxWidth().height(48.dp), shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = paylifePrimaryContainer(), contentColor = paylifeOnSurface())) {
                 Icon(Icons.Rounded.NotificationsActive, contentDescription = null); Spacer(Modifier.width(8.dp)); Text("Probar voz", fontWeight = FontWeight.SemiBold)
             }
         }
@@ -963,33 +974,33 @@ fun ControlsCard(ttsEnabled: Boolean, serviceEnabled: Boolean, onTtsChange: (Boo
 
 @Composable
 fun TransactionRow(tx: PaymentTransaction, onClick: () -> Unit = {}) {
-    Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().clickable { onClick() }) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().clickable { onClick() }) {
         Row(modifier = Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(modifier = Modifier.size(42.dp).clip(CircleShape).background(Mint.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
-                Text(text = tx.sourceLabel.take(1).uppercase(), fontWeight = FontWeight.Bold, color = Ink)
+            Box(modifier = Modifier.size(42.dp).clip(CircleShape).background(paylifeSecondaryContainer().copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
+                Text(text = tx.sourceLabel.take(1).uppercase(), fontWeight = FontWeight.Bold, color = paylifeOnSurface())
             }
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = tx.sender.ifBlank { "Remitente desconocido" }, fontWeight = FontWeight.SemiBold, color = Ink)
-                Text(text = "${tx.sourceLabel} • ${formatTime(tx.timestamp)}", color = InkSoft, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = tx.sender.ifBlank { "Remitente desconocido" }, fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
+                Text(text = "${tx.sourceLabel} • ${formatTime(tx.timestamp)}", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Spacer(Modifier.width(8.dp))
-            Text(text = "+ ${formatAmount(tx.amount)} ${tx.currency}", color = MintDark, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+            Text(text = "+ ${formatAmount(tx.amount)} ${tx.currency}", color = paylifeSecondary(), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
         }
     }
 }
 
 @Composable
 fun EmptyStateCard() {
-    Card(colors = CardDefaults.cardColors(containerColor = SurfaceWhite), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
+    Card(colors = CardDefaults.cardColors(containerColor = paylifeSurface()), shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.fillMaxWidth().padding(28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(modifier = Modifier.size(56.dp).clip(CircleShape).background(Peach.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = Ink)
+            Box(modifier = Modifier.size(56.dp).clip(CircleShape).background(paylifeTertiaryContainer().copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.NotificationsActive, contentDescription = null, tint = paylifeOnSurface())
             }
             Spacer(Modifier.height(12.dp))
-            Text("Aún no hay cobros", fontWeight = FontWeight.SemiBold, color = Ink)
+            Text("Aún no hay cobros", fontWeight = FontWeight.SemiBold, color = paylifeOnSurface())
             Spacer(Modifier.height(4.dp))
-            Text("Cuando llegue un pago por una billetera activada, aparecerá aquí y se anunciará por voz.", color = InkSoft, style = MaterialTheme.typography.bodySmall)
+            Text("Cuando llegue un pago por una billetera activada, aparecerá aquí y se anunciará por voz.", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.bodySmall)
         }
     }
 }
