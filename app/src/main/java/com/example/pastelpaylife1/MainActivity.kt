@@ -540,7 +540,6 @@ private fun TableCell(text: String, width: Dp) {
 @Composable
 private fun TransactionDetailSheet(tx: PaymentTransaction, onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val context = LocalContext.current
     val accent = avatarColor(tx.sourcePackage)
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -618,33 +617,14 @@ private fun TransactionDetailSheet(tx: PaymentTransaction, onDismiss: () -> Unit
             DetailRow("Paquete de la app", tx.sourcePackage)
             DetailRow("Fecha y hora", "${formatDate(tx.timestamp)} • ${formatTimeShort(tx.timestamp)}")
             if (tx.rawTitle.isNotBlank()) DetailRow("Título original", tx.rawTitle)
-            if (tx.rawTitle.isNotBlank() || tx.rawText.isNotBlank()) {
-                if (tx.rawText.isNotBlank()) {
-                    Spacer(Modifier.height(10.dp))
-                    Surface(color = paylifeBackground(), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(12.dp)) {
-                            Text("TEXTO ORIGINAL", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp)
-                            Spacer(Modifier.height(4.dp))
-                            Text(tx.rawText, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
-                        }
+            if (tx.rawText.isNotBlank()) {
+                Spacer(Modifier.height(10.dp))
+                Surface(color = paylifeBackground(), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp)) {
+                        Text("TEXTO ORIGINAL", color = paylifeOnSurfaceVariant(), style = MaterialTheme.typography.labelSmall, letterSpacing = 0.8.sp)
+                        Spacer(Modifier.height(4.dp))
+                        Text(tx.rawText, color = paylifeOnSurface(), style = MaterialTheme.typography.bodySmall)
                     }
-                }
-                Spacer(Modifier.height(14.dp))
-                OutlinedButton(
-                    onClick = {
-                        val original = listOf(tx.rawTitle, tx.rawText)
-                            .filter { it.isNotBlank() }
-                            .joinToString(". ")
-                            .replace(Regex("\\s+"), " ")
-                            .trim()
-                        if (original.isNotBlank()) speakMessageNow(context, original)
-                    },
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text("Escuchar mensaje original", fontWeight = FontWeight.SemiBold)
                 }
             }
         }
